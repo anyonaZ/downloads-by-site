@@ -1,0 +1,7 @@
+# makepkg output
+firefox/pkg/
+firefox/src/
+*.pkg.tar*
+
+# input for tools/update-suffixes.mjs
+public_suffix_list.dat

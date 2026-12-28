@@ -1,0 +1,7 @@
+{
+  "name": "downloads_by_site",
+  "description": "Moves finished downloads into site folders",
+  "path": "/usr/lib/downloads-by-site/mover.py",
+  "type": "stdio",
+  "allowed_extensions": ["downloads-by-site@zacczee.tech"]
+}

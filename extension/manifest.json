@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Downloads by Site",
+  "version": "1.0.0",
+  "description": "Saves each new download in a folder named after the website it came from.",
+  "minimum_chrome_version": "102",
+  "permissions": ["downloads"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}

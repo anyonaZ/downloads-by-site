@@ -1,0 +1,23 @@
+# Build and install:  cd firefox && makepkg -si
+# Remove:             sudo pacman -R firefox-downloads-by-site
+
+pkgname=firefox-downloads-by-site
+pkgver=1.1.0
+pkgrel=1
+pkgdesc="Sorts Firefox downloads into folders named after the website they came from"
+arch=(any)
+license=(custom) # none chosen yet; suffixes.js is MPL-2.0
+depends=(firefox python)
+
+package() {
+  cd "$startdir"
+
+  # An .xpi is a zip with manifest.json at the top.
+  local xpi="$pkgdir/usr/lib/firefox/browser/extensions/downloads-by-site@zacczee.tech.xpi"
+  install -d "${xpi%/*}"
+  python3 -m zipfile -c "$xpi" manifest.json background.js ../extension/site.js ../extension/suffixes.js
+  chmod 644 "$xpi"
+
+  install -Dm755 mover.py "$pkgdir/usr/lib/downloads-by-site/mover.py"
+  install -Dm644 downloads_by_site.json "$pkgdir/usr/lib/mozilla/native-messaging-hosts/downloads_by_site.json"
+}
